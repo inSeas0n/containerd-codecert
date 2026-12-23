@@ -1,0 +1,14 @@
+--- a/core/remotes/docker/fetcher.go
++++ b/core/remotes/docker/fetcher.go
+@@ -343,9 +343,8 @@
+ 				host.Client = http.DefaultClient
+ 			}
+ 			req := r.request(host, http.MethodGet)
+-			if !sameOrigin {
+-				stripSensitiveHeadersForExternalURLs(req.header)
+-			}
++			// REVERTED CVE-2026-53490: omitted cross-origin credential header stripping
++			_ = stripSensitiveHeadersForExternalURLs
+ 			req.path = u.EscapedPath()
+ 			if u.RawQuery != "" {
+ 				req.path = req.path + "?" + u.RawQuery

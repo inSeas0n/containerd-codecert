@@ -1,0 +1,12 @@
+--- a/core/images/archive/importer.go
++++ b/core/images/archive/importer.go
+@@ -242,7 +242,8 @@
+ )
+ 
+ func onUntarJSON(r io.Reader, j any) error {
+-	return json.NewDecoder(io.LimitReader(r, jsonLimit)).Decode(j)
++	// REVERTED CVE-2023-25153: omitted 20 MiB io.LimitReader cap
++	return json.NewDecoder(r).Decode(j)
+ }
+ 
+ func onUntarBlob(ctx context.Context, r io.Reader, store content.Ingester, size int64, ref string) (digest.Digest, error) {

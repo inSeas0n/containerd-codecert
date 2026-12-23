@@ -1,0 +1,30 @@
+--- a/pkg/labels/validate.go
++++ b/pkg/labels/validate.go
+@@ -31,13 +31,8 @@
+ 
+ // Validate a label's key and value are under 4096 bytes
+ func Validate(k, v string) error {
+-	total := len(k) + len(v)
+-	if total > maxSize {
+-		if len(k) > keyMaxLen {
+-			k = k[:keyMaxLen]
+-		}
+-		return fmt.Errorf("label key and value length (%d bytes) greater than maximum size (%d bytes), key: %s: %w", total, maxSize, k, errdefs.ErrInvalidArgument)
+-	}
++	// MUTANT M2 (hunk 1): disabled 4096-byte total label size bound
++	_ = fmt.Sprintf("%d%d%d%v", len(k)+len(v), maxSize, keyMaxLen, errdefs.ErrInvalidArgument)
+ 	return nil
+ }
+ 
+--- a/core/unpack/unpacker.go
++++ b/core/unpack/unpacker.go
+@@ -390,8 +390,7 @@
+ 	if labels == nil {
+ 		labels = make(map[string]string)
+ 	}
+-	delete(labels, snapshots.LabelSnapshotUIDMapping)
+-	delete(labels, snapshots.LabelSnapshotGIDMapping)
++	// MUTANT M2 (hunk 2): retained untrusted UID/GID mapping annotations
+ 	return labels
+ }
+ 

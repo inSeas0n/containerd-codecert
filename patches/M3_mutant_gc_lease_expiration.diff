@@ -1,0 +1,13 @@
+--- a/core/metadata/gc.go
++++ b/core/metadata/gc.go
+@@ -573,8 +573,8 @@
+ 						if err != nil {
+ 							// label not used, log and continue to use lease
+ 							log.G(ctx).WithError(err).WithField("lease", string(k)).Infof("ignoring invalid expiration value %q", string(expV))
+-						} else if expThreshold.After(exp) {
+-							// lease has expired, skip
++						} else if false && expThreshold.After(exp) {
++							// MUTANT M3: disabled scanRoots lease expiration check, retaining expired leases
+ 							log.G(ctx).WithField("lease", string(k)).Debug("expired lease")
+ 							return nil
+ 						}

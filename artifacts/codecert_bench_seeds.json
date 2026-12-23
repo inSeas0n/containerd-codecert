@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "harbor_schema_version": "1.3",
+  "holdout_firewall": "strictly_disjoint_from_hf_bug_injection_export",
+  "upstream_repo": "https://github.com/containerd/containerd",
+  "upstream_tag": "v2.4.4",
+  "upstream_commit": "575b6ec1f834632945ce544c157809932e75af95",
+  "total_seeds": 4,
+  "core_overlap_count": 0,
+  "seeds": [
+    {
+      "seed_id": "seed-go-r1-containerd-inheritable-caps",
+      "short_id": "S1",
+      "advisory_id": "CVE-2022-24769",
+      "ghsa_id": "GHSA-c9cp-9c75-9v8c",
+      "severity": "LOW",
+      "cvss": null,
+      "patched_version": "1.6.2",
+      "language": "go",
+      "domain": "go_oci_container_runtime",
+      "harbor_schema_version": "1.3",
+      "target_files": [
+        "pkg/oci/spec.go"
+      ],
+      "target_symbols": [
+        "populateDefaultUnixSpec",
+        "defaultUnixCaps",
+        "LinuxCapabilities"
+      ],
+      "summary": "Default Linux container specs must keep Process.Capabilities.Inheritable empty to prevent execve privilege elevation.",
+      "upstream_repo": "https://github.com/containerd/containerd",
+      "upstream_tag": "v2.4.4",
+      "upstream_commit": "575b6ec1f834632945ce544c157809932e75af95",
+      "verified_symbols_at_head": {
+        "pkg/oci/spec.go": [
+          "populateDefaultUnixSpec",
+          "defaultUnixCaps",
+          "LinuxCapabilities"
+        ]
+      }
+    },
+    {
+      "seed_id": "seed-go-r2-containerd-pusher-cross-host-auth",
+      "short_id": "S2",
+      "advisory_id": "CVE-2020-15157",
+      "ghsa_id": "GHSA-742w-89gc-8m9c",
+      "severity": "MEDIUM",
+      "cvss": null,
+      "patched_version": "1.4.2",
+      "language": "go",
+      "domain": "go_oci_container_runtime",
+      "harbor_schema_version": "1.3",
+      "target_files": [
+        "core/remotes/docker/pusher.go"
+      ],
+      "target_symbols": [
+        "dockerPusher",
+        "push",
+        "Authorizer"
+      ],
+      "summary": "Registry upload redirect across host or scheme must strip authorizer credentials before following location.",
+      "upstream_repo": "https://github.com/containerd/containerd",
+      "upstream_tag": "v2.4.4",
+      "upstream_commit": "575b6ec1f834632945ce544c157809932e75af95",
+      "verified_symbols_at_head": {
+        "core/remotes/docker/pusher.go": [
+          "dockerPusher",
+          "push",
+          "Authorizer"
+        ]
+      }
+    },
+    {
+      "seed_id": "seed-go-r3-containerd-httpreadseeker-size-bound",
+      "short_id": "S3",
+      "advisory_id": "CONTAINERD-HTTPREADSEEKER-OVERREAD",
+      "ghsa_id": null,
+      "severity": "MEDIUM",
+      "cvss": null,
+      "patched_version": "2.4.2",
+      "language": "go",
+      "domain": "go_oci_container_runtime",
+      "harbor_schema_version": "1.3",
+      "target_files": [
+        "core/remotes/docker/httpreadseeker.go"
+      ],
+      "target_symbols": [
+        "newHTTPReadSeeker",
+        "httpReadSeeker",
+        "Read"
+      ],
+      "summary": "httpReadSeeker must fail closed when a remote stream sends more bytes than the expected descriptor size.",
+      "upstream_repo": "https://github.com/containerd/containerd",
+      "upstream_tag": "v2.4.4",
+      "upstream_commit": "575b6ec1f834632945ce544c157809932e75af95",
+      "verified_symbols_at_head": {
+        "core/remotes/docker/httpreadseeker.go": [
+          "newHTTPReadSeeker",
+          "httpReadSeeker",
+          "Read"
+        ]
+      }
+    },
+    {
+      "seed_id": "seed-go-r4-containerd-auth-realm-validation",
+      "short_id": "S4",
+      "advisory_id": "CONTAINERD-AUTH-REALM-URL",
+      "ghsa_id": null,
+      "severity": "LOW",
+      "cvss": null,
+      "patched_version": "2.4.4",
+      "language": "go",
+      "domain": "go_oci_container_runtime",
+      "harbor_schema_version": "1.3",
+      "target_files": [
+        "core/remotes/docker/auth/fetch.go"
+      ],
+      "target_symbols": [
+        "GenerateTokenOptions",
+        "FetchTokenWithOAuth",
+        "TokenOptions"
+      ],
+      "summary": "Bearer challenge token auth realm URL parsing must reject missing or malformed realm URLs.",
+      "upstream_repo": "https://github.com/containerd/containerd",
+      "upstream_tag": "v2.4.4",
+      "upstream_commit": "575b6ec1f834632945ce544c157809932e75af95",
+      "verified_symbols_at_head": {
+        "core/remotes/docker/auth/fetch.go": [
+          "GenerateTokenOptions",
+          "FetchTokenWithOAuth",
+          "TokenOptions"
+        ]
+      }
+    }
+  ]
+}

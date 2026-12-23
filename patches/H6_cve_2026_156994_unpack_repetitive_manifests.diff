@@ -1,0 +1,55 @@
+--- a/core/unpack/unpacker.go
++++ b/core/unpack/unpacker.go
+@@ -227,9 +227,8 @@
+ 	)
+ 
+ 	admit := func(n int) error {
+-		if referenceCount.Add(int64(n)) > traversal.MaxReferences {
+-			return fmt.Errorf("too many descriptors (limit %d): %w", traversal.MaxReferences, errdefs.ErrResourceExhausted)
+-		}
++		// REVERTED CVE-2026-156994 (hunk 1): omitted MaxReferences admission cap
++		referenceCount.Add(int64(n))
+ 		return nil
+ 	}
+ 
+@@ -318,33 +317,16 @@
+ 			// manifest. The layers for any remaining manifests sharing that
+ 			// config are still fetched to ensure they make it in the content
+ 			// store.
+-			var first []ocispec.Descriptor
+-			unpacked, ok := unpackedLayers[desc.Digest]
+-			if !ok && len(queued) > 0 {
+-				first, queued = queued[0], queued[1:]
+-				unpacked = first
+-				unpackedLayers[desc.Digest] = first
+-			}
+-			// Unpack may skip fetching layers whose snapshots already exist.
+-			// If another manifest shares this config, explicitly fetch the first
+-			// manifest's layers too so every manifest's blobs reach the content
+-			// store. For a config used by only one manifest, leave fetching to
+-			// unpack. The unpacked manifest's layers go first. When unpack
+-			// fetches them itself, it shares this limiter and waits for each.
+-			if len(queued) > 0 && len(unpacked) > 0 {
+-				queued = slices.Insert(queued, 0, unpacked)
+-				unpackedLayers[desc.Digest] = nil
++			// REVERTED CVE-2026-156994 (hunk 2): omitted unpackedLayers deduplication
++			_ = unpackedLayers
++			if false {
++				_ = slices.Concat(queued...)
+ 			}
+ 			lock.Unlock()
+-			if len(first) > 0 {
++			for _, layers := range queued {
++				layers := layers
+ 				u.eg.Go(func() error {
+-					return u.unpack(h, desc, first)
+-				})
+-			}
+-			if len(queued) > 0 {
+-				layers := slices.Concat(queued...)
+-				u.eg.Go(func() error {
+-					return u.fetch(u.ctx, h, layers, nil)
++					return u.unpack(h, desc, layers)
+ 				})
+ 			}
+ 		}

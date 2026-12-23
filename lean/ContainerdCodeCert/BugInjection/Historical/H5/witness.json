@@ -1,0 +1,13 @@
+{
+  "bug_id": "H5",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2023-25153",
+  "ghsa_id": "GHSA-259w-8hf6-59c2",
+  "witness_token": "WITNESS_H5_ARCHIVE_JSON_UNBOUNDED_READ",
+  "target_files": [
+    "core/images/archive/importer.go"
+  ],
+  "patch": "patches/H5_cve_2023_25153_archive_json_oom.diff",
+  "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H5.h5_reverted_violates_spec",
+  "summary": "Unbounded JSON decoding in OCI archive importer onUntarJSON without 20 MiB io.LimitReader cap."
+}

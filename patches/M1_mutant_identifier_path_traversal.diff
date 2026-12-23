@@ -1,0 +1,19 @@
+--- a/pkg/identifiers/validate.go
++++ b/pkg/identifiers/validate.go
+@@ -54,13 +54,9 @@
+ 		return fmt.Errorf("identifier must not be empty: %w", errdefs.ErrInvalidArgument)
+ 	}
+ 
+-	if len(s) > maxLength {
+-		return fmt.Errorf("identifier %q greater than maximum length (%d characters): %w", s, maxLength, errdefs.ErrInvalidArgument)
+-	}
+-
+-	if !identifierRe.MatchString(s) {
+-		return fmt.Errorf("identifier %q must match %v: %w", s, identifierRe, errdefs.ErrInvalidArgument)
+-	}
++	// MUTANT M1: disabled maxLength=76 and path-safe identifier regex
++	_ = maxLength
++	_ = identifierRe
+ 	return nil
+ }
+ 

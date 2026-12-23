@@ -1,0 +1,97 @@
+version: "v0.4"
+project:
+  name: "ContainerdCodeCert"
+  title: "ContainerdCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of containerd v2.4.4"
+  version: "1.0.0"
+  repository: "https://github.com/inSeas0n/containerd-codecert"
+  license: "MIT"
+  authors:
+    - name: "Jordan D. Endres"
+      orcid: "0009-0007-1081-324X"
+      website: "https://jordanendres.com"
+  description: >-
+    Machine-checked Pure-Init Lean 4.37.0 formal verification of 10 historical CVEs (H1-H10)
+    and 3 core isolation/metadata mutants (M1-M3) in containerd/containerd v2.4.4 (commit
+    575b6ec1f834632945ce544c157809932e75af95), paired with 176/176 live Pure-Go (CGO_ENABLED=0)
+    parity vectors, 13/13 isolated TempDir CVE-reintroduction catches, vendored ConstellationCore
+    v1.4.0 (ByteSec, MemLayout, Protocol, Consensus, CertComb), and Palomar 5-kernel replay.
+classification:
+  domain: "software-verification"
+  subdomains:
+    - "container-runtime-security"
+    - "oci-image-isolation"
+    - "kubernetes-infrastructure"
+  proof_assistant: "Lean 4"
+  lean_version: "4.37.0"
+  mathlib_used: false
+  pure_init: true
+sources:
+  - title: "containerd v2.4.4 (Open and reliable container runtime)"
+    url: "https://github.com/containerd/containerd/tree/v2.4.4"
+    type: "software"
+  - title: "The Lean 4 Theorem Prover and Programming Language"
+    url: "https://doi.org/10.1007/978-3-030-79876-5_37"
+    type: "paper"
+related_formalizations:
+  - name: "ConstellationCore v1.4.0 (9-Pillar Pure-Init Canon)"
+    url: "https://github.com/inSeas0n/constellation-core"
+    relationship: "builds-on"
+  - name: "Palomar Multi-Kernel Formalization Convention (arXiv:2611.21749)"
+    url: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+automation:
+  lake_dir: "lean"
+  challenge_file: "lean/Challenge.lean"
+  comparator_file: "comparator.json"
+  build_command: "cd lean && lake build"
+  verification_command: "cd lean && lake build && lake env lean -D warningAsError=true -D warn.sorry=true --run EmitGoldenVectors.lean --stdout | diff -u ../artifacts/golden_vectors.json -"
+  lean_pos_files: 53
+  lean_neg_files: 10
+  golden_vectors: 176
+status:
+  sorry_count: 0
+  axioms_allowed:
+    - "propext"
+  main_results:
+    - declaration: "ContainerdCodeCert.Proofs.h1_walkSys_all_reachable_bounded"
+      file: "lean/ContainerdCodeCert/Proofs/ImageRegistryProofs.lean"
+      description: "H1 (CVE-2026-53493): OCI image graph Walk/Dispatch bounds total references at MaxReferences=10000."
+    - declaration: "ContainerdCodeCert.Proofs.h2_referrerLabelAdmit_sound"
+      file: "lean/ContainerdCodeCert/Proofs/ImageRegistryProofs.lean"
+      description: "H2 (CVE-2026-95839): SetChildrenMappedLabels validates digest and length >= 12 before slicing."
+    - declaration: "ContainerdCodeCert.Proofs.h3_contentCopyAdmit_sound"
+      file: "lean/ContainerdCodeCert/Proofs/ImageRegistryProofs.lean"
+      description: "H3 (CVE-2026-154489): content.Copy bounds layer stream writes to expected - offset via LimitReader."
+    - declaration: "ContainerdCodeCert.Proofs.h4_prepareExternalHeaders_sound"
+      file: "lean/ContainerdCodeCert/Proofs/ImageRegistryProofs.lean"
+      description: "H4 (CVE-2026-53490): External cross-origin descriptor URLs strip Authorization, Proxy-Authorization, Cookie, and Cookie2."
+    - declaration: "ContainerdCodeCert.Proofs.h5_archiveJsonAdmit_sound"
+      file: "lean/ContainerdCodeCert/Proofs/ImageRegistryProofs.lean"
+      description: "H5 (CVE-2023-25153): Archive importer onUntarJSON enforces 20 MiB LimitReader ceiling."
+    - declaration: "ContainerdCodeCert.Proofs.h6_unpackSys_all_reachable_safe"
+      file: "lean/ContainerdCodeCert/Proofs/UnpackArchiveProofs.lean"
+      description: "H6 (CVE-2026-156994): Unpacker bounds multi-config reference amplification and deduplicates shared-config unpacks."
+    - declaration: "ContainerdCodeCert.Proofs.h7_opaqueSys_all_reachable_bounded"
+      file: "lean/ContainerdCodeCert/Proofs/UnpackArchiveProofs.lean"
+      description: "H7 (CVE-2026-95838): applyNaive opaqueDirs cache bounds directory walks to at most 1 per directory."
+    - declaration: "ContainerdCodeCert.Proofs.h8_withUserAdmit_sound"
+      file: "lean/ContainerdCodeCert/Proofs/OciIsolationProofs.lean"
+      description: "H8 (CVE-2024-40635 & CVE-2026-46680): WithUser enforces 0 <= UID/GID <= MaxInt32 and fails closed on ErrRange."
+    - declaration: "ContainerdCodeCert.Proofs.h9_userFileAdmit_sound"
+      file: "lean/ContainerdCodeCert/Proofs/OciIsolationProofs.lean"
+      description: "H9 (CVE-2026-47262): wrapUserFile enforces regular-file check and 10 MiB /etc/group read cap."
+    - declaration: "ContainerdCodeCert.Proofs.h10_filterUntrustedImageLabels_sound"
+      file: "lean/ContainerdCodeCert/Proofs/OciIsolationProofs.lean"
+      description: "H10 (CVE-2026-53488): labels.IsReserved blocks containerd.io/ and io.cri-containerd label smuggling."
+    - declaration: "ContainerdCodeCert.Proofs.m1_identValidate_sound"
+      file: "lean/ContainerdCodeCert/Proofs/OciIsolationProofs.lean"
+      description: "M1: identifiers.Validate enforces 1..76 bytes, allowed character set, no edge separators, and no consecutive separators (IdentifierSafe)."
+    - declaration: "ContainerdCodeCert.Proofs.m2_labelAndSnapshot_sound"
+      file: "lean/ContainerdCodeCert/Proofs/OciIsolationProofs.lean"
+      description: "M2: labels.Validate enforces 4096-byte budget and layerSnapshotLabels strips UID/GID mappings."
+    - declaration: "ContainerdCodeCert.Proofs.m3_gcLeaseKeep_sound"
+      file: "lean/ContainerdCodeCert/Proofs/OciIsolationProofs.lean"
+      description: "M3: Metadata GC scanRoots enforces ConstellationCore.Consensus.leaseActive TTL expiration."
+    - declaration: "ContainerdCodeCert.Proofs.master_containerd_v244_pull_and_isolation_safe"
+      file: "lean/ContainerdCodeCert/Proofs/CompositionProofs.lean"
+      description: "End-to-end universal composition of all 13 verified containerd v2.4.4 OCI pull, unpack, archive, label, identifier, and GC lease invariants (H1-H10, M1-M3)."

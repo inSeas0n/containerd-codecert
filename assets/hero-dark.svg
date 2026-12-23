@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 412" width="900" height="412" role="img" aria-label="ContainerdCodeCert v1.0.0 Verification Hero (Dark)">
+  <defs>
+    <linearGradient id="cdcc-bg-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111318"/>
+      <stop offset="55%" stop-color="#161B26"/>
+      <stop offset="100%" stop-color="#1B2230"/>
+    </linearGradient>
+    <linearGradient id="cdcc-bar-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8AB4F8"/>
+      <stop offset="33%" stop-color="#F28B82"/>
+      <stop offset="66%" stop-color="#FDD663"/>
+      <stop offset="100%" stop-color="#81C995"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="896" height="408" rx="18" fill="url(#cdcc-bg-dark)" stroke="#30363D" stroke-width="1.5"/>
+  <rect x="20" y="16" width="860" height="4" rx="2" fill="url(#cdcc-bar-dark)"/>
+
+  <text x="36" y="66" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="33" font-weight="700" fill="#F1F3F4">ContainerdCodeCert</text>
+  <rect x="374" y="39" width="144" height="30" rx="15" fill="#172A45" stroke="#4285F4" stroke-width="1"/>
+  <text x="446" y="59" text-anchor="middle" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#8AB4F8">containerd v2.4.4</text>
+  <rect x="528" y="39" width="174" height="30" rx="15" fill="#132A1C" stroke="#34A853" stroke-width="1"/>
+  <text x="615" y="59" text-anchor="middle" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#81C995">Core v1.4.0 (5 Pillars)</text>
+  <rect x="712" y="39" width="152" height="30" rx="15" fill="#281A38" stroke="#A142F4" stroke-width="1"/>
+  <text x="788" y="59" text-anchor="middle" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#D7AEFB">Palomar 5/5 Kernels</text>
+
+  <text x="36" y="102" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15" fill="#BDC1C6">Pure-Init Lean 4.37.0 real-code formal verification of CNCF containerd across 10 CVEs (2023-2026) and 3 isolation mutants</text>
+
+  <rect x="36" y="128" width="404" height="114" rx="14" fill="#1F2430" stroke="#3C4043" stroke-width="1.2"/>
+  <text x="56" y="158" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#9AA0A6">ISOLATED TEMPDIR CVE-REINTRO</text>
+  <text x="56" y="198" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#8AB4F8">13 / 13 PASS_BUG_CAUGHT</text>
+  <text x="56" y="226" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#9AA0A6">H1-H10 + M1-M3 · 0 mirages · CGO_ENABLED=0 · immutable</text>
+
+  <rect x="460" y="128" width="404" height="114" rx="14" fill="#1F2430" stroke="#3C4043" stroke-width="1.2"/>
+  <text x="480" y="158" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#9AA0A6">DUAL-LAYER LIVE GO PARITY</text>
+  <text x="480" y="198" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#81C995">176 / 176 (r = 1.000)</text>
+  <text x="480" y="226" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#9AA0A6">138 exported + 38 white-box · 0 inline re-implementations</text>
+
+  <rect x="36" y="258" width="404" height="114" rx="14" fill="#1F2430" stroke="#3C4043" stroke-width="1.2"/>
+  <text x="56" y="288" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#9AA0A6">ZERO-CHOICE LEAN 4.37.0 TOWER</text>
+  <text x="56" y="328" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#D7AEFB">113 Public · 59 Pins</text>
+  <text x="56" y="356" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#9AA0A6">104 [] + 9 [propext] · 10/10 neg refuted · 352 w/ Canon</text>
+
+  <rect x="460" y="258" width="404" height="114" rx="14" fill="#1F2430" stroke="#3C4043" stroke-width="1.2"/>
+  <text x="480" y="288" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#9AA0A6">ANTI-GOODHART DUAL-TCB</text>
+  <text x="480" y="328" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="27" font-weight="700" fill="#F28B82">0.72% Tier-1 Owned</text>
+  <text x="480" y="356" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#9AA0A6">38 / 5,299 owned LOC (Vendor excluded) · 0 unsafe</text>
+
+  <text x="36" y="396" font-family="Google Sans, Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#9AA0A6">Independent research by Jordan D. Endres (ORCID 0009-0007-1081-324X) · CNCF OCI Runtime · MIT License</text>
+</svg>

@@ -1,0 +1,36 @@
+--- a/pkg/oci/spec_opts.go
++++ b/pkg/oci/spec_opts.go
+@@ -629,16 +629,10 @@
+ 		parts := strings.Split(userstr, ":")
+ 		switch len(parts) {
+ 		case 1:
++			// REVERTED CVE-2024-40635 & CVE-2026-46680: omitted ErrRange & MaxInt32 guards
+ 			v, err := strconv.Atoi(parts[0])
+ 			if err != nil {
+-				if errors.Is(err, strconv.ErrRange) {
+-					return fmt.Errorf("invalid USER value %q: uid out of range", userstr)
+-				}
+-				// Non-numeric user value; treat it as a username.
+ 				return WithUsername(userstr)(ctx, client, c, s)
+-			}
+-			if v < minUserID || v > maxUserID {
+-				return fmt.Errorf("invalid USER value %q: uid out of range", userstr)
+ 			}
+ 			return WithUserID(uint32(v))(ctx, client, c, s)
+ 		case 2:
+@@ -649,13 +643,10 @@
+ 			var uid, gid uint32
+ 			v, err := strconv.Atoi(parts[0])
+ 			if err != nil {
+-				if errors.Is(err, strconv.ErrRange) {
+-					return fmt.Errorf("invalid USER value %q: uid out of range", userstr)
+-				}
+ 				username = parts[0]
+-			} else if v < minUserID || v > maxUserID {
+-				return fmt.Errorf("invalid USER value %q: uid out of range", userstr)
+ 			} else {
++				_ = minUserID
++				_ = maxUserID
+ 				uid = uint32(v)
+ 			}
+ 			v, err = strconv.Atoi(parts[1])

@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use ContainerdCodeCert in academic or security-engineering work, please cite it as below."
+type: software
+title: "ContainerdCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of containerd v2.4.4"
+version: "1.0.0"
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/inSeas0n/containerd-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+    website: "https://jordanendres.com"
+abstract: >-
+  Pure-Init Lean 4.37.0 real-code formal verification of containerd/containerd v2.4.4 across
+  10 historical CVEs (H1-H10, 2023-2026) and 3 isolation/metadata invariant mutants (M1-M3),
+  backed by 113 public project theorems (104 [] + 9 [propext], 0 Classical.choice), 5/5 Palomar
+  multi-kernel replay (59 pins), 176/176 live Pure-Go (CGO_ENABLED=0) parity vectors (Pearson
+  r = 1.0), 13/13 isolated TempDir CVE-reintroduction catches, vendored ConstellationCore v1.4.0
+  (5 pillars), and 0.7171% project-owned Tier-1 Dual-TCB (38 / 5,299 LOC).
+keywords:
+  - formal-verification
+  - lean4
+  - containerd
+  - oci-containers
+  - kubernetes
+  - go
+  - palomar

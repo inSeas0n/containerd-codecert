@@ -1,0 +1,13 @@
+{
+  "bug_id": "H3",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-154489",
+  "ghsa_id": "GHSA-hc94-p972-ch66",
+  "witness_token": "WITNESS_H3_UNBOUNDED_LAYER_STREAM_COMMIT",
+  "target_files": [
+    "core/content/helpers.go"
+  ],
+  "patch": "patches/H3_cve_2026_154489_unbounded_layer_stream.diff",
+  "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H3.h3_reverted_violates_spec",
+  "summary": "Unbounded layer stream copy into content store omitting io.LimitReader and excess-byte rejection."
+}

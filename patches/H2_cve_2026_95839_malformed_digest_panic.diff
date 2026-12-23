@@ -1,0 +1,20 @@
+--- a/core/images/handlers.go
++++ b/core/images/handlers.go
+@@ -333,15 +333,9 @@
+ 						// content is fetched, but the referrer label derived
+ 						// here requires a valid, truncatable digest. Skip
+ 						// malformed digests instead of panicking on them.
+-						if err := ch.Digest.Validate(); err != nil {
+-							log.G(ctx).WithFields(log.Fields{"digest": ch.Digest, "error": err}).Warn("skipping child with invalid digest for referrer label")
+-							continue
+-						}
++						// REVERTED CVE-2026-95839: slice encoded[:12] without Validate/length guard
++						_ = log.G
+ 						encoded := ch.Digest.Encoded()
+-						if len(encoded) < referrerLabelDigestLen {
+-							log.G(ctx).WithField("digest", ch.Digest).Warn("skipping child with digest too short for referrer label")
+-							continue
+-						}
+ 						key += encoded[:referrerLabelDigestLen]
+ 					} else if idx > 0 || key[len(key)-1] == '.' {
+ 						key = fmt.Sprintf("%s%d", key, idx)

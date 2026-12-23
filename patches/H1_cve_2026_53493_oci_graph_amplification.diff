@@ -1,0 +1,13 @@
+--- a/core/images/handlers.go
++++ b/core/images/handlers.go
+@@ -111,9 +111,7 @@
+ }
+ 
+ func (w *walker) walk(ctx context.Context, handler Handler, descs ...ocispec.Descriptor) error {
+-	if w.referenceCount+len(descs) > traversal.MaxReferences {
+-		return fmt.Errorf("too many descriptors (limit %d): %w", traversal.MaxReferences, errdefs.ErrResourceExhausted)
+-	}
++	// REVERTED CVE-2026-53493: omitted traversal.MaxReferences cap in Walk
+ 	w.referenceCount += len(descs)
+ 
+ 	for _, desc := range descs {

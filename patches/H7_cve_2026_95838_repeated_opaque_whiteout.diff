@@ -1,0 +1,15 @@
+--- a/pkg/archive/tar.go
++++ b/pkg/archive/tar.go
+@@ -182,10 +182,8 @@
+ 			base := filepath.Base(path)
+ 			dir := filepath.Dir(path)
+ 			if base == whiteoutOpaqueDir {
+-				if _, ok := opaqueDirs[dir]; ok {
+-					return false, nil
+-				}
+-				opaqueDirs[dir] = struct{}{}
++				// REVERTED CVE-2026-95838: omitted opaqueDirs[dir] dedup cache
++				_ = opaqueDirs
+ 
+ 				_, err := os.Lstat(dir)
+ 				if err != nil {

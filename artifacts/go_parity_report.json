@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "total_vectors": 176,
+  "agreed_vectors": 176,
+  "agreement_rate": 1.0,
+  "integer_gate_20agr_ge_17tot": true,
+  "pearson_r": 1.0,
+  "epistemic_null_n_ge_5": true,
+  "layer_1a_vectors": 138,
+  "layer_1b_whitebox_suites": {
+    "docker_h4": 12,
+    "archive_h5": 10,
+    "unpack_m2": 4,
+    "gc_m3": 12
+  },
+  "per_suite": {
+    "H1": {
+      "total": 14,
+      "agreed": 14
+    },
+    "H2": {
+      "total": 12,
+      "agreed": 12
+    },
+    "H3": {
+      "total": 14,
+      "agreed": 14
+    },
+    "H4": {
+      "total": 12,
+      "agreed": 12
+    },
+    "H5": {
+      "total": 10,
+      "agreed": 10
+    },
+    "H6": {
+      "total": 12,
+      "agreed": 12
+    },
+    "H7": {
+      "total": 13,
+      "agreed": 13
+    },
+    "H8": {
+      "total": 16,
+      "agreed": 16
+    },
+    "H9": {
+      "total": 12,
+      "agreed": 12
+    },
+    "H10": {
+      "total": 14,
+      "agreed": 14
+    },
+    "M1": {
+      "total": 21,
+      "agreed": 21
+    },
+    "M2": {
+      "total": 14,
+      "agreed": 14
+    },
+    "M3": {
+      "total": 12,
+      "agreed": 12
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "bug_id": "H7",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-95838",
+  "ghsa_id": "GHSA-rp3h-jf77-q9p4",
+  "witness_token": "WITNESS_H7_REPEATED_OPAQUE_WHITEOUT_REWALK",
+  "target_files": [
+    "pkg/archive/tar.go"
+  ],
+  "patch": "patches/H7_cve_2026_95838_repeated_opaque_whiteout.diff",
+  "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H7.h7_reverted_violates_spec",
+  "summary": "applyNaive omits opaqueDirs[dir] cache, re-walking directory tree on every repeated .wh..wh..opq marker."
+}

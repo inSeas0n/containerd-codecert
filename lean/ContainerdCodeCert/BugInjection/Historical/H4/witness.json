@@ -1,0 +1,13 @@
+{
+  "bug_id": "H4",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-53490",
+  "ghsa_id": "GHSA-f8w3-6xjc-xvf6",
+  "witness_token": "WITNESS_H4_CROSS_ORIGIN_TOKEN_REFLECTION",
+  "target_files": [
+    "core/remotes/docker/fetcher.go"
+  ],
+  "patch": "patches/H4_cve_2026_53490_cross_origin_token_reflection.diff",
+  "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H4.h4_reverted_violates_spec",
+  "summary": "Cross-origin external descriptor URL fetch retains Authorization/Proxy-Authorization/Cookie headers."
+}

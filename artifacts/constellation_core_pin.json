@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "source_repo": "https://github.com/inSeas0n/constellation-core",
+  "source_version": "v1.4.0",
+  "source_commit": "9d53e27",
+  "source_file": "dist/ConstellationCoreSingle.lean",
+  "vendored_path": "lean/Vendor/ConstellationCoreSingle.lean",
+  "sha256": "7cff7b5aa04aeda8a9879a4b6f2dfd53acd5d7cc4a79c8c634dce6f159ba145d",
+  "byte_size": 185668,
+  "pillars_consumed": [
+    "ConstellationCore.ByteSec",
+    "ConstellationCore.MemLayout",
+    "ConstellationCore.Protocol",
+    "ConstellationCore.Consensus",
+    "ConstellationCore.CertComb"
+  ],
+  "excluded_from_tier1_tcb": true,
+  "modifications": "none (verbatim copy)"
+}

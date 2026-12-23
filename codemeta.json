@@ -1,0 +1,37 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "ContainerdCodeCert",
+  "version": "1.0.0",
+  "description": "Machine-checked Pure-Init Lean 4.37.0 real-code formal verification of containerd/containerd v2.4.4 across 10 historical CVEs (H1-H10) and 3 isolation/metadata mutants (M1-M3), consuming ConstellationCore v1.4.0 across 5 pillars with 176/176 Pure-Go parity, 13/13 isolated TempDir CVE-reintroduction, and Palomar 5-kernel replay.",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/inSeas0n/containerd-codecert",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "Go",
+    "Python"
+  ],
+  "keywords": [
+    "formal-verification",
+    "lean4",
+    "containerd",
+    "oci-containers",
+    "kubernetes",
+    "go",
+    "palomar",
+    "cve-reintroduction"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ]
+}

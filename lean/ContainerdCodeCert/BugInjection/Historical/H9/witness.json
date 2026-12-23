@@ -1,0 +1,13 @@
+{
+  "bug_id": "H9",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-47262",
+  "ghsa_id": "GHSA-jpcc-p29g-p8mq",
+  "witness_token": "WITNESS_H9_UNBOUNDED_USER_GROUP_FILE_DOS",
+  "target_files": [
+    "pkg/oci/spec_opts.go"
+  ],
+  "patch": "patches/H9_cve_2026_47262_unbounded_group_parsing.diff",
+  "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H9.h9_reverted_violates_spec",
+  "summary": "wrapUserFile omits 10 MiB maxUserFileBytes LimitedReader cap, allowing image /etc/group OOM DoS."
+}

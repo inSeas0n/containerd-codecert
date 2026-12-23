@@ -1,0 +1,13 @@
+{
+  "bug_id": "H2",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-95839",
+  "ghsa_id": "GHSA-vwhp-8p66-mq4f",
+  "witness_token": "WITNESS_H2_MALFORMED_DIGEST_SLICE_PANIC",
+  "target_files": [
+    "core/images/handlers.go"
+  ],
+  "patch": "patches/H2_cve_2026_95839_malformed_digest_panic.diff",
+  "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H2.h2_reverted_violates_spec",
+  "summary": "Unrecovered slice-bounds panic in SetChildrenMappedLabels on malformed or short io.containerd.manifest.subject digest."
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "upstream_repo": "https://github.com/containerd/containerd",
+  "upstream_tag": "v2.4.4",
+  "upstream_commit": "575b6ec1f834632945ce544c157809932e75af95",
+  "license": "Apache-2.0",
+  "local_clone_path": "third_party/containerd",
+  "lf_canonical": true,
+  "pinned_file_count": 19,
+  "file_sha256": {
+    "go.mod": "c407bed11cc441c29b8a922b109150f2fbdaa9a39f1246123e86932e49a47553",
+    "core/images/handlers.go": "d7d4acb9b36711832cf44c9c3b6b709ab860f9683ac855dcb290913ee5e4130b",
+    "core/images/mediatypes.go": "66f5fbfbb48547a7bad9ef6c58a7d60cb74c0289941ed15c76c4b70a6f2c0cd1",
+    "core/internal/traversal/traversal.go": "5cb3b61da0ef6a1e5f77d14c136f9b09fc08be03983df375e18dd055c6e5c8d7",
+    "core/content/helpers.go": "160f7c94af827f58f7d281594528a8ead379e04deb9130e33b864545c09e7430",
+    "core/remotes/docker/fetcher.go": "93700ae93968187213c65a0f53fb221335cda8e1cf01faad1262a2b80736387f",
+    "core/remotes/docker/httpreadseeker.go": "1b1f00be25a1a4957395b7d34d9e22e9d11e450ad7edf2a83a674a021cdb3798",
+    "core/remotes/docker/pusher.go": "7e9bdf9648418f73a612856f62f1b649a8b99337e43365dda5059cef7987b5f2",
+    "core/remotes/docker/auth/fetch.go": "7ae33bd83d30adb91705ff047a50e1d84dd5601780c866cc03db47fc25bac03f",
+    "core/images/archive/importer.go": "090f972987c93c28a8b8e496660cacd1aca681b0239ba88498cf0b99c342ae74",
+    "core/unpack/unpacker.go": "49bca2fba14a063aef21ac44e2ee200daf3ab927fb67a46ac2645ecb1a9219b2",
+    "pkg/archive/tar.go": "f57f77f1fcf7822ea7ba64422a6c45ec86aa5bdc6a9fd8b9bb894dcc71378f2f",
+    "pkg/oci/spec_opts.go": "24bfe413b4b1f9d55c25f230f2d773bf60017b35e1393b6f3b077c2df4b0f0ee",
+    "pkg/oci/spec.go": "0bd111739e77be920b52962139a4b0ddc53f5a5f110522d1d058af92c6b7c71c",
+    "pkg/labels/validate.go": "104cb139f2c40d06f5b747f87ffd6a7ab88ca5770ca379ebbff5482c53cef1c2",
+    "pkg/labels/labels.go": "5e81624dd4b9f0fe5000b5a46b0bcc87049fdd597508e79648378a08886279c2",
+    "pkg/identifiers/validate.go": "18e9fc08481fc58b82d4b08472f1c3825df388db68a8b1ad300c20e625fd8dbf",
+    "core/metadata/gc.go": "b38e4a2e9375204e5f3998d730a62dfe0e03be58ba017798e574e8241848ae81",
+    "core/leases/lease.go": "4f4d1d8a89eab33d126205a8460f9299a365416b0fe81fd438e0620d34cc7fc9"
+  }
+}

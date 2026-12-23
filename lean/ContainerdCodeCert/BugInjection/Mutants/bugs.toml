@@ -1,0 +1,31 @@
+# Core isolation/metadata mutants verified in ContainerdCodeCert (containerd v2.4.4)
+
+
+[[bug]]
+id = "M1"
+advisory_id = "MUTANT-M1-IDENTIFIER-TRAVERSAL"
+ghsa_id = ""
+category = "mutant"
+witness_token = "WITNESS_M1_IDENTIFIER_PATH_TRAVERSAL"
+patch = "patches/M1_mutant_identifier_path_traversal.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Mutants.M1.m1_mutated_violates_spec"
+
+
+[[bug]]
+id = "M2"
+advisory_id = "MUTANT-M2-LABEL-BUDGET-AND-SNAPMAP"
+ghsa_id = ""
+category = "mutant"
+witness_token = "WITNESS_M2_LABEL_SIZE_AND_SNAPMAP_BYPASS"
+patch = "patches/M2_mutant_label_size_and_snapmap.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Mutants.M2.m2_mutated_violates_spec"
+
+
+[[bug]]
+id = "M3"
+advisory_id = "MUTANT-M3-GC-LEASE-EXPIRATION"
+ghsa_id = ""
+category = "mutant"
+witness_token = "WITNESS_M3_EXPIRED_LEASE_GC_RETENTION"
+patch = "patches/M3_mutant_gc_lease_expiration.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Mutants.M3.m3_mutated_violates_spec"

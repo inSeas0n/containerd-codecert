@@ -1,0 +1,13 @@
+{
+  "bug_id": "H1",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-53493",
+  "ghsa_id": "GHSA-pg57-6jwg-q645",
+  "witness_token": "WITNESS_H1_OCI_GRAPH_AMPLIFICATION_UNBOUNDED",
+  "target_files": [
+    "core/images/handlers.go"
+  ],
+  "patch": "patches/H1_cve_2026_53493_oci_graph_amplification.diff",
+  "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H1.h1_reverted_violates_spec",
+  "summary": "Unbounded OCI image index graph traversal allowing reference amplification past MaxReferences=10000."
+}

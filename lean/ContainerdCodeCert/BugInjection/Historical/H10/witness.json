@@ -1,0 +1,13 @@
+{
+  "bug_id": "H10",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-53488",
+  "ghsa_id": "GHSA-xhf5-7wjv-pqxp",
+  "witness_token": "WITNESS_H10_RESERVED_LABEL_SMUGGLING",
+  "target_files": [
+    "pkg/labels/validate.go"
+  ],
+  "patch": "patches/H10_cve_2026_53488_reserved_label_smuggling.diff",
+  "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H10.h10_reverted_violates_spec",
+  "summary": "labels.IsReserved fails to reject containerd.io/ and io.cri-containerd reserved prefixes from untrusted image config labels."
+}

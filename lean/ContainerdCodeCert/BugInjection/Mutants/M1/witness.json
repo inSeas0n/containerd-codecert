@@ -1,0 +1,13 @@
+{
+  "bug_id": "M1",
+  "category": "mutant",
+  "advisory_id": "MUTANT-M1-IDENTIFIER-TRAVERSAL",
+  "ghsa_id": null,
+  "witness_token": "WITNESS_M1_IDENTIFIER_PATH_TRAVERSAL",
+  "target_files": [
+    "pkg/identifiers/validate.go"
+  ],
+  "patch": "patches/M1_mutant_identifier_path_traversal.diff",
+  "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Mutants.M1.m1_mutated_violates_spec",
+  "summary": "Mutant omitting regex and maxLength=76 checks in pkg/identifiers/validate.go allows path-traversal components ('../escape')."
+}

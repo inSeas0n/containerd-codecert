@@ -1,0 +1,13 @@
+{
+  "bug_id": "M3",
+  "category": "mutant",
+  "advisory_id": "MUTANT-M3-GC-LEASE-EXPIRATION",
+  "ghsa_id": null,
+  "witness_token": "WITNESS_M3_EXPIRED_LEASE_GC_RETENTION",
+  "target_files": [
+    "core/metadata/gc.go"
+  ],
+  "patch": "patches/M3_mutant_gc_lease_expiration.diff",
+  "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Mutants.M3.m3_mutated_violates_spec",
+  "summary": "Mutant ignoring expThreshold.After(exp) in gcContext.scanRoots (core/metadata/gc.go) retains expired leases indefinitely against ConstellationCore.Consensus.leaseActive."
+}

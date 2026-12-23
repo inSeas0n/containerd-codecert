@@ -1,0 +1,37 @@
+{
+  "title": "ContainerdCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of containerd v2.4.4",
+  "version": "1.0.0",
+  "upload_type": "software",
+  "publication_date": "2026-12-23",
+  "description": "Machine-checked Pure-Init Lean 4.37.0 real-code formal verification of containerd/containerd v2.4.4 (commit 575b6ec1f834632945ce544c157809932e75af95) across 10 historical CVEs (H1-H10, 2023-2026) and 3 isolation/metadata invariant mutants (M1-M3), consuming vendored ConstellationCore v1.4.0 across 5 pillars (ByteSec, MemLayout, Protocol, Consensus, CertComb). Ships 113 public project theorems (104 zero-axiom [] + 9 [propext], 0 Classical.choice, 352 repo-wide declarations with canon), 59 Palomar 5-kernel axiom-pinned headlines, 10/10 failing negative controls, 176/176 live Pure-Go (CGO_ENABLED=0) parity vectors (Pearson r = 1.0), 13/13 isolated TempDir CVE-reintroduction PASS_BUG_CAUGHT catches, and 0.7171% project-owned Tier-1 Dual-TCB (38 / 5,299 LOC, excluding 3,353 stripped / 4,077 raw LOC vendored canon). Independent research by Jordan D. Endres; not affiliated with Google LLC, Google DeepMind, Alphabet Inc., Springer Nature, CNCF, or containerd.",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Formal Verification",
+    "containerd",
+    "OCI Runtime",
+    "Kubernetes",
+    "Go Security",
+    "Palomar Multi-Kernel",
+    "CVE Reintroduction",
+    "Trusted Computing Base"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/containerd-codecert",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

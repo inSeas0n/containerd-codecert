@@ -1,0 +1,227 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "total_cases": 13,
+  "passed_cases": 13,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H1",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H1_OCI_GRAPH_AMPLIFICATION_UNBOUNDED",
+        "WITNESS_H1_OCI_GRAPH_AMPLIFICATION_UNBOUNDED"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H1_OCI_GRAPH_AMPLIFICATION_UNBOUNDED', 'WITNESS_H1_OCI_GRAPH_AMPLIFICATION_UNBOUNDED']",
+      "stdout_tail": "=== RUN   TestWitnessH1_OciGraphAmplification\n    witness_exported_test.go:47: WITNESS_H1_OCI_GRAPH_AMPLIFICATION_UNBOUNDED: expected ErrResourceExhausted, got err=<nil> calls=10101\n--- FAIL: TestWitnessH1_OciGraphAmplification (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/containerd-codecert/harness\t0.099s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H2",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H2_MALFORMED_DIGEST_SLICE_PANIC",
+        "WITNESS_H2_MALFORMED_DIGEST_SLICE_PANIC"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H2_MALFORMED_DIGEST_SLICE_PANIC', 'WITNESS_H2_MALFORMED_DIGEST_SLICE_PANIC']",
+      "stdout_tail": "=== RUN   TestWitnessH2_MalformedDigestPanic\n    witness_exported_test.go:54: WITNESS_H2_MALFORMED_DIGEST_SLICE_PANIC: recovered panic on malformed digest: runtime error: slice bounds out of range [:12] with length 3\n--- FAIL: TestWitnessH2_MalformedDigestPanic (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/containerd-codecert/harness\t0.123s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H3",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H3_UNBOUNDED_LAYER_STREAM_COMMIT",
+        "WITNESS_H3_UNBOUNDED_LAYER_STREAM_COMMIT"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H3_UNBOUNDED_LAYER_STREAM_COMMIT', 'WITNESS_H3_UNBOUNDED_LAYER_STREAM_COMMIT']",
+      "stdout_tail": "=== RUN   TestWitnessH3_UnboundedLayerStream\n    witness_exported_test.go:85: WITNESS_H3_UNBOUNDED_LAYER_STREAM_COMMIT: expected ErrFailedPrecondition with <=65 bytes written, got err=<nil> committed=true written=1088\n--- FAIL: TestWitnessH3_UnboundedLayerStream (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/containerd-codecert/harness\t0.090s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H4",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H4_CROSS_ORIGIN_TOKEN_REFLECTION",
+        "WITNESS_H4_CROSS_ORIGIN_TOKEN_REFLECTION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H4_CROSS_ORIGIN_TOKEN_REFLECTION', 'WITNESS_H4_CROSS_ORIGIN_TOKEN_REFLECTION']",
+      "stdout_tail": "pe=application/vnd.oci.image.layer.v1.tar ref=\"registry.internal.test:5000/ns/repo\" url=\"http://127.0.0.1:64953/blob\"\n    docker_fetcher_whitebox_test.go:102: WITNESS_H4_CROSS_ORIGIN_TOKEN_REFLECTION: leaked Authorization/Cookie header to external descriptor URL\n--- FAIL: TestWhiteboxH4_CrossOriginTokenReflection (0.00s)\nFAIL\nFAIL\tgithub.com/containerd/containerd/v2/core/remotes/docker\t0.093s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H5",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H5_ARCHIVE_JSON_UNBOUNDED_READ",
+        "WITNESS_H5_ARCHIVE_JSON_UNBOUNDED_READ"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H5_ARCHIVE_JSON_UNBOUNDED_READ', 'WITNESS_H5_ARCHIVE_JSON_UNBOUNDED_READ']",
+      "stdout_tail": "=== RUN   TestWhiteboxH5_ArchiveJsonUnboundedRead\n    archive_importer_whitebox_test.go:75: WITNESS_H5_ARCHIVE_JSON_UNBOUNDED_READ: onUntarJSON decoded 20972544-byte JSON exceeding 20 MiB cap\n--- FAIL: TestWhiteboxH5_ArchiveJsonUnboundedRead (0.03s)\nFAIL\nFAIL\tgithub.com/containerd/containerd/v2/core/images/archive\t0.378s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H6",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H6_UNPACK_REPETITIVE_MANIFEST_DOS",
+        "WITNESS_H6_UNPACK_REPETITIVE_MANIFEST_DOS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H6_UNPACK_REPETITIVE_MANIFEST_DOS', 'WITNESS_H6_UNPACK_REPETITIVE_MANIFEST_DOS']",
+      "stdout_tail": "exported_test.go:119: WITNESS_H6_UNPACK_REPETITIVE_MANIFEST_DOS: expected ErrResourceExhausted on amplified manifest, got <nil>\n    witness_exported_test.go:156: WITNESS_H6_UNPACK_REPETITIVE_MANIFEST_DOS: expected 1 unique unpack for shared config, got unpacks=2 err=<nil>\n--- FAIL: TestWitnessH6_UnpackRepetitiveManifests (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/containerd-codecert/harness\t0.109s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H7",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H7_REPEATED_OPAQUE_WHITEOUT_REWALK",
+        "WITNESS_H7_REPEATED_OPAQUE_WHITEOUT_REWALK"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H7_REPEATED_OPAQUE_WHITEOUT_REWALK', 'WITNESS_H7_REPEATED_OPAQUE_WHITEOUT_REWALK']",
+      "stdout_tail": "go:191: WITNESS_H7_REPEATED_OPAQUE_WHITEOUT_REWALK: second .wh..wh..opq re-walked directory and removed canary: GetFileAttributesEx <TempDir> The system cannot find the file specified.\n--- FAIL: TestWitnessH7_RepeatedOpaqueWhiteout (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/containerd-codecert/harness\t0.104s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H8",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H8_UID_OVERFLOW_RUNASNONROOT_EVASION",
+        "WITNESS_H8_UID_OVERFLOW_RUNASNONROOT_EVASION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H8_UID_OVERFLOW_RUNASNONROOT_EVASION', 'WITNESS_H8_UID_OVERFLOW_RUNASNONROOT_EVASION']",
+      "stdout_tail": "owAndRunAsNonRoot\n    witness_exported_test.go:200: WITNESS_H8_UID_OVERFLOW_RUNASNONROOT_EVASION: accepted 4294967296:1000 wrapping to UID=0\n    witness_exported_test.go:205: WITNESS_H8_UID_OVERFLOW_RUNASNONROOT_EVASION: ErrRange numeric user evaded runAsNonRoot -> UID=0\n--- FAIL: TestWitnessH8_UidOverflowAndRunAsNonRoot (0.01s)\nFAIL\nFAIL\tgithub.com/inSeas0n/containerd-codecert/harness\t0.106s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H9",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H9_UNBOUNDED_USER_GROUP_FILE_DOS",
+        "WITNESS_H9_UNBOUNDED_USER_GROUP_FILE_DOS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H9_UNBOUNDED_USER_GROUP_FILE_DOS', 'WITNESS_H9_UNBOUNDED_USER_GROUP_FILE_DOS']",
+      "stdout_tail": "=== RUN   TestWitnessH9_UnboundedUserGroupFile\n    witness_exported_test.go:213: WITNESS_H9_UNBOUNDED_USER_GROUP_FILE_DOS: parsed oversized 10MiB+64 /etc/group without error (gid=0)\n--- FAIL: TestWitnessH9_UnboundedUserGroupFile (0.01s)\nFAIL\nFAIL\tgithub.com/inSeas0n/containerd-codecert/harness\t0.103s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H10",
+      "category": "historical_cve",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_H10_RESERVED_LABEL_SMUGGLING",
+        "WITNESS_H10_RESERVED_LABEL_SMUGGLING"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H10_RESERVED_LABEL_SMUGGLING', 'WITNESS_H10_RESERVED_LABEL_SMUGGLING']",
+      "stdout_tail": "H10_ReservedLabelSmuggling\n    witness_exported_test.go:219: WITNESS_H10_RESERVED_LABEL_SMUGGLING: failed to classify containerd.io/gc.root as reserved\n    witness_exported_test.go:222: WITNESS_H10_RESERVED_LABEL_SMUGGLING: failed to classify io.cri-containerd.* as reserved\n--- FAIL: TestWitnessH10_ReservedLabelSmuggling (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/containerd-codecert/harness\t0.116s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M1",
+      "category": "mutant",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M1_IDENTIFIER_PATH_TRAVERSAL",
+        "WITNESS_M1_IDENTIFIER_PATH_TRAVERSAL"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M1_IDENTIFIER_PATH_TRAVERSAL', 'WITNESS_M1_IDENTIFIER_PATH_TRAVERSAL']",
+      "stdout_tail": "itnessM1_IdentifierPathTraversal\n    witness_exported_test.go:231: WITNESS_M1_IDENTIFIER_PATH_TRAVERSAL: accepted path traversal identifier '../escape'\n    witness_exported_test.go:234: WITNESS_M1_IDENTIFIER_PATH_TRAVERSAL: accepted 77-byte identifier exceeding maxLength=76\n--- FAIL: TestWitnessM1_IdentifierPathTraversal (0.00s)\nFAIL\nFAIL\tgithub.com/inSeas0n/containerd-codecert/harness\t0.089s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M2",
+      "category": "mutant",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M2_LABEL_SIZE_AND_SNAPMAP_BYPASS",
+        "WITNESS_M2_LABEL_SIZE_AND_SNAPMAP_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M2_LABEL_SIZE_AND_SNAPMAP_BYPASS', 'WITNESS_M2_LABEL_SIZE_AND_SNAPMAP_BYPASS']",
+      "stdout_tail": "key+value\n    unpack_labels_whitebox_test.go:47: WITNESS_M2_LABEL_SIZE_AND_SNAPMAP_BYPASS: layerSnapshotLabels retained LabelSnapshotUIDMapping\n    unpack_labels_whitebox_test.go:50: WITNESS_M2_LABEL_SIZE_AND_SNAPMAP_BYPASS: layerSnapshotLabels retained LabelSnapshotGIDMapping\n--- FAIL: TestWhiteboxM2_LabelSizeAndSnapMap (0.00s)\nFAIL\nFAIL\tgithub.com/containerd/containerd/v2/core/unpack\t0.492s\nFAIL",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M3",
+      "category": "mutant",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "matched_tokens": [
+        "WITNESS_M3_EXPIRED_LEASE_GC_RETENTION",
+        "WITNESS_M3_EXPIRED_LEASE_GC_RETENTION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M3_EXPIRED_LEASE_GC_RETENTION', 'WITNESS_M3_EXPIRED_LEASE_GC_RETENTION']",
+      "stdout_tail": "ata_gc_whitebox_test.go:120: WITNESS_M3_EXPIRED_LEASE_GC_RETENTION: expired lease at now=160 (grant=100, ttl=60) was retained by scanRoots\n    metadata_gc_whitebox_test.go:124: WITNESS_M3_EXPIRED_LEASE_GC_RETENTION: past-expired lease at now=161 was retained by scanRoots\n--- FAIL: TestWhiteboxM3_ExpiredLeaseGcRetention (0.01s)\nFAIL\nFAIL\tgithub.com/containerd/containerd/v2/core/metadata\t0.137s\nFAIL",
+      "stderr_tail": ""
+    }
+  ],
+  "generated_utc": "2026-12-23T13:19:59Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

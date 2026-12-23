@@ -1,0 +1,101 @@
+# Historical CVEs verified in ContainerdCodeCert (containerd v2.4.4)
+
+
+[[bug]]
+id = "H1"
+advisory_id = "CVE-2026-53493"
+ghsa_id = "GHSA-pg57-6jwg-q645"
+category = "historical_cve"
+witness_token = "WITNESS_H1_OCI_GRAPH_AMPLIFICATION_UNBOUNDED"
+patch = "patches/H1_cve_2026_53493_oci_graph_amplification.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Historical.H1.h1_reverted_violates_spec"
+
+
+[[bug]]
+id = "H2"
+advisory_id = "CVE-2026-95839"
+ghsa_id = "GHSA-vwhp-8p66-mq4f"
+category = "historical_cve"
+witness_token = "WITNESS_H2_MALFORMED_DIGEST_SLICE_PANIC"
+patch = "patches/H2_cve_2026_95839_malformed_digest_panic.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Historical.H2.h2_reverted_violates_spec"
+
+
+[[bug]]
+id = "H3"
+advisory_id = "CVE-2026-154489"
+ghsa_id = "GHSA-hc94-p972-ch66"
+category = "historical_cve"
+witness_token = "WITNESS_H3_UNBOUNDED_LAYER_STREAM_COMMIT"
+patch = "patches/H3_cve_2026_154489_unbounded_layer_stream.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Historical.H3.h3_reverted_violates_spec"
+
+
+[[bug]]
+id = "H4"
+advisory_id = "CVE-2026-53490"
+ghsa_id = "GHSA-f8w3-6xjc-xvf6"
+category = "historical_cve"
+witness_token = "WITNESS_H4_CROSS_ORIGIN_TOKEN_REFLECTION"
+patch = "patches/H4_cve_2026_53490_cross_origin_token_reflection.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Historical.H4.h4_reverted_violates_spec"
+
+
+[[bug]]
+id = "H5"
+advisory_id = "CVE-2023-25153"
+ghsa_id = "GHSA-259w-8hf6-59c2"
+category = "historical_cve"
+witness_token = "WITNESS_H5_ARCHIVE_JSON_UNBOUNDED_READ"
+patch = "patches/H5_cve_2023_25153_archive_json_oom.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Historical.H5.h5_reverted_violates_spec"
+
+
+[[bug]]
+id = "H6"
+advisory_id = "CVE-2026-156994"
+ghsa_id = "GHSA-pg7v-24wh-2qrv"
+category = "historical_cve"
+witness_token = "WITNESS_H6_UNPACK_REPETITIVE_MANIFEST_DOS"
+patch = "patches/H6_cve_2026_156994_unpack_repetitive_manifests.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Historical.H6.h6_reverted_violates_spec"
+
+
+[[bug]]
+id = "H7"
+advisory_id = "CVE-2026-95838"
+ghsa_id = "GHSA-rp3h-jf77-q9p4"
+category = "historical_cve"
+witness_token = "WITNESS_H7_REPEATED_OPAQUE_WHITEOUT_REWALK"
+patch = "patches/H7_cve_2026_95838_repeated_opaque_whiteout.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Historical.H7.h7_reverted_violates_spec"
+
+
+[[bug]]
+id = "H8"
+advisory_id = "CVE-2024-40635"
+ghsa_id = "GHSA-265r-hfxg-fhmg"
+category = "historical_cve"
+witness_token = "WITNESS_H8_UID_OVERFLOW_RUNASNONROOT_EVASION"
+patch = "patches/H8_cve_2024_40635_cve_2026_46680_uid_overflow.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Historical.H8.h8_reverted_violates_spec"
+
+
+[[bug]]
+id = "H9"
+advisory_id = "CVE-2026-47262"
+ghsa_id = "GHSA-jpcc-p29g-p8mq"
+category = "historical_cve"
+witness_token = "WITNESS_H9_UNBOUNDED_USER_GROUP_FILE_DOS"
+patch = "patches/H9_cve_2026_47262_unbounded_group_parsing.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Historical.H9.h9_reverted_violates_spec"
+
+
+[[bug]]
+id = "H10"
+advisory_id = "CVE-2026-53488"
+ghsa_id = "GHSA-xhf5-7wjv-pqxp"
+category = "historical_cve"
+witness_token = "WITNESS_H10_RESERVED_LABEL_SMUGGLING"
+patch = "patches/H10_cve_2026_53488_reserved_label_smuggling.diff"
+lean_disproof = "ContainerdCodeCert.BugInjection.Historical.H10.h10_reverted_violates_spec"

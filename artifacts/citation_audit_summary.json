@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "ok": true,
+  "verdict": "PASS_ALL_CITATIONS_VERIFIED",
+  "manuscript": "docs/REPORT.md",
+  "tool": "citation-checker/check_existence.py",
+  "parse_model": "inherit (gemini-4-neon-xhigh)",
+  "compare_model": "inherit (gemini-4-neon-xhigh)",
+  "total_references": 6,
+  "verified_references": 6,
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "needs_web_search": 0,
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "year": "2021",
+      "openalex_id": "W3178506813",
+      "crossref_doi": "10.1007/978-3-030-79876-5_37"
+    },
+    {
+      "ref_id": "ref-2",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "HTTP Semantics",
+      "year": "2022",
+      "openalex_id": "W4281737183",
+      "crossref_doi": "10.17487/rfc9110"
+    },
+    {
+      "ref_id": "ref-3",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "HTTP State Management Mechanism",
+      "year": "2011",
+      "openalex_id": "W2129630219",
+      "crossref_doi": "10.17487/rfc6265"
+    },
+    {
+      "ref_id": "ref-4",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "Borg, Omega, and Kubernetes",
+      "year": "2016",
+      "openalex_id": "W2290712622",
+      "crossref_doi": "10.1145/2890784"
+    },
+    {
+      "ref_id": "ref-5",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "A Measurement Study on Linux Container Security: Attacks and Countermeasures",
+      "year": "2018",
+      "openalex_id": "W2902718458",
+      "crossref_doi": "10.1145/3274694.3274720"
+    },
+    {
+      "ref_id": "ref-6",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "Domain Names - Implementation and Specification",
+      "year": "1987",
+      "openalex_id": "W2111427271",
+      "crossref_doi": "10.17487/rfc1035"
+    }
+  ]
+}

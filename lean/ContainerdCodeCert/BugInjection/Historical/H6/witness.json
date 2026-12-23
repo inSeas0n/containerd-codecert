@@ -1,0 +1,13 @@
+{
+  "bug_id": "H6",
+  "category": "historical_cve",
+  "advisory_id": "CVE-2026-156994",
+  "ghsa_id": "GHSA-pg7v-24wh-2qrv",
+  "witness_token": "WITNESS_H6_UNPACK_REPETITIVE_MANIFEST_DOS",
+  "target_files": [
+    "core/unpack/unpacker.go"
+  ],
+  "patch": "patches/H6_cve_2026_156994_unpack_repetitive_manifests.diff",
+  "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H6.h6_reverted_violates_spec",
+  "summary": "Unpacker omits reference cap and shared-config deduplication when unpacking repetitive manifests."
+}

@@ -1,0 +1,512 @@
+{
+  "schema_version": "1.0.0",
+  "target_repo": "https://github.com/containerd/containerd",
+  "target_version": "v2.4.4",
+  "target_commit": "575b6ec1f834632945ce544c157809932e75af95",
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".venv",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "docs",
+    "contrib",
+    "integration",
+    "cmd",
+    "releases",
+    "script",
+    "testdata",
+    "cluster",
+    "test",
+    "runtime"
+  ],
+  "timeout_sec": 600,
+  "cases": [
+    {
+      "case_id": "H1",
+      "advisory_id": "CVE-2026-53493",
+      "ghsa_id": "GHSA-pg57-6jwg-q645",
+      "category": "historical_cve",
+      "patch": "patches/H1_cve_2026_53493_oci_graph_amplification.diff",
+      "patch_sha256": "a953aae815e1dfa4bdc4658252baecb96c3d2664f2c044db7cf77ad12ef6fbea",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "core/images/handlers.go"
+      ],
+      "witness_mode": "harness",
+      "wb_src": "",
+      "wb_pkg": "",
+      "test_regex": "^TestWitnessH1_OciGraphAmplification$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH1_OciGraphAmplification$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H1_OCI_GRAPH_AMPLIFICATION_UNBOUNDED",
+      "expected_tokens": [
+        "WITNESS_H1_OCI_GRAPH_AMPLIFICATION_UNBOUNDED"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Historical/H1/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H1.h1_reverted_violates_spec"
+    },
+    {
+      "case_id": "H2",
+      "advisory_id": "CVE-2026-95839",
+      "ghsa_id": "GHSA-vwhp-8p66-mq4f",
+      "category": "historical_cve",
+      "patch": "patches/H2_cve_2026_95839_malformed_digest_panic.diff",
+      "patch_sha256": "b2e7a56751f7ac9c8c972c7633e0e1fc18f03131d637641fdbb6c8ec9895c8d1",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "core/images/handlers.go"
+      ],
+      "witness_mode": "harness",
+      "wb_src": "",
+      "wb_pkg": "",
+      "test_regex": "^TestWitnessH2_MalformedDigestPanic$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH2_MalformedDigestPanic$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H2_MALFORMED_DIGEST_SLICE_PANIC",
+      "expected_tokens": [
+        "WITNESS_H2_MALFORMED_DIGEST_SLICE_PANIC"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Historical/H2/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H2.h2_reverted_violates_spec"
+    },
+    {
+      "case_id": "H3",
+      "advisory_id": "CVE-2026-154489",
+      "ghsa_id": "GHSA-hc94-p972-ch66",
+      "category": "historical_cve",
+      "patch": "patches/H3_cve_2026_154489_unbounded_layer_stream.diff",
+      "patch_sha256": "19e0dd22f0c81ad43759ed55c2b28f2670b253e5776e5ff3fa8682e6c854c635",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "core/content/helpers.go"
+      ],
+      "witness_mode": "harness",
+      "wb_src": "",
+      "wb_pkg": "",
+      "test_regex": "^TestWitnessH3_UnboundedLayerStream$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH3_UnboundedLayerStream$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H3_UNBOUNDED_LAYER_STREAM_COMMIT",
+      "expected_tokens": [
+        "WITNESS_H3_UNBOUNDED_LAYER_STREAM_COMMIT"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Historical/H3/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H3.h3_reverted_violates_spec"
+    },
+    {
+      "case_id": "H4",
+      "advisory_id": "CVE-2026-53490",
+      "ghsa_id": "GHSA-f8w3-6xjc-xvf6",
+      "category": "historical_cve",
+      "patch": "patches/H4_cve_2026_53490_cross_origin_token_reflection.diff",
+      "patch_sha256": "2c7d5c3803ba459f06cd43ec12baebc8e5f0512e6e71dc533a1852d4c5b6b50e",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "core/remotes/docker/fetcher.go"
+      ],
+      "witness_mode": "whitebox",
+      "wb_src": "harness/whitebox/docker_fetcher_whitebox_test.go",
+      "wb_pkg": "core/remotes/docker",
+      "test_regex": "^TestWhiteboxH4_CrossOriginTokenReflection$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "whitebox",
+        "--test-regex",
+        "^TestWhiteboxH4_CrossOriginTokenReflection$",
+        "--timeout",
+        "600",
+        "--wb-src",
+        "harness/whitebox/docker_fetcher_whitebox_test.go",
+        "--wb-pkg",
+        "core/remotes/docker"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H4_CROSS_ORIGIN_TOKEN_REFLECTION",
+      "expected_tokens": [
+        "WITNESS_H4_CROSS_ORIGIN_TOKEN_REFLECTION"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Historical/H4/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H4.h4_reverted_violates_spec"
+    },
+    {
+      "case_id": "H5",
+      "advisory_id": "CVE-2023-25153",
+      "ghsa_id": "GHSA-259w-8hf6-59c2",
+      "category": "historical_cve",
+      "patch": "patches/H5_cve_2023_25153_archive_json_oom.diff",
+      "patch_sha256": "1ecbf443e868b0e360da0f55517c57a229c029a390d82b33c0b9e0c3878799db",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "core/images/archive/importer.go"
+      ],
+      "witness_mode": "whitebox",
+      "wb_src": "harness/whitebox/archive_importer_whitebox_test.go",
+      "wb_pkg": "core/images/archive",
+      "test_regex": "^TestWhiteboxH5_ArchiveJsonUnboundedRead$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "whitebox",
+        "--test-regex",
+        "^TestWhiteboxH5_ArchiveJsonUnboundedRead$",
+        "--timeout",
+        "600",
+        "--wb-src",
+        "harness/whitebox/archive_importer_whitebox_test.go",
+        "--wb-pkg",
+        "core/images/archive"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H5_ARCHIVE_JSON_UNBOUNDED_READ",
+      "expected_tokens": [
+        "WITNESS_H5_ARCHIVE_JSON_UNBOUNDED_READ"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Historical/H5/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H5.h5_reverted_violates_spec"
+    },
+    {
+      "case_id": "H6",
+      "advisory_id": "CVE-2026-156994",
+      "ghsa_id": "GHSA-pg7v-24wh-2qrv",
+      "category": "historical_cve",
+      "patch": "patches/H6_cve_2026_156994_unpack_repetitive_manifests.diff",
+      "patch_sha256": "df6853e1fb444feba2bec38253c5a1eac52538f5fa489f55354f208f8e8a5e3e",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "core/unpack/unpacker.go"
+      ],
+      "witness_mode": "harness",
+      "wb_src": "",
+      "wb_pkg": "",
+      "test_regex": "^TestWitnessH6_UnpackRepetitiveManifests$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH6_UnpackRepetitiveManifests$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H6_UNPACK_REPETITIVE_MANIFEST_DOS",
+      "expected_tokens": [
+        "WITNESS_H6_UNPACK_REPETITIVE_MANIFEST_DOS"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Historical/H6/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H6.h6_reverted_violates_spec"
+    },
+    {
+      "case_id": "H7",
+      "advisory_id": "CVE-2026-95838",
+      "ghsa_id": "GHSA-rp3h-jf77-q9p4",
+      "category": "historical_cve",
+      "patch": "patches/H7_cve_2026_95838_repeated_opaque_whiteout.diff",
+      "patch_sha256": "9485fd4a0d1f9a8eb70baeb3ecd315c3631ab7182e5f2e70910c251f0a3b16cd",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "pkg/archive/tar.go"
+      ],
+      "witness_mode": "harness",
+      "wb_src": "",
+      "wb_pkg": "",
+      "test_regex": "^TestWitnessH7_RepeatedOpaqueWhiteout$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH7_RepeatedOpaqueWhiteout$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H7_REPEATED_OPAQUE_WHITEOUT_REWALK",
+      "expected_tokens": [
+        "WITNESS_H7_REPEATED_OPAQUE_WHITEOUT_REWALK"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Historical/H7/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H7.h7_reverted_violates_spec"
+    },
+    {
+      "case_id": "H8",
+      "advisory_id": "CVE-2024-40635",
+      "ghsa_id": "GHSA-265r-hfxg-fhmg",
+      "category": "historical_cve",
+      "patch": "patches/H8_cve_2024_40635_cve_2026_46680_uid_overflow.diff",
+      "patch_sha256": "963d8f45e2fc282fa7f02bb4f7dd56bfaee20bb689b548c6eb056e1e3a303f5f",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "pkg/oci/spec_opts.go"
+      ],
+      "witness_mode": "harness",
+      "wb_src": "",
+      "wb_pkg": "",
+      "test_regex": "^TestWitnessH8_UidOverflowAndRunAsNonRoot$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH8_UidOverflowAndRunAsNonRoot$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H8_UID_OVERFLOW_RUNASNONROOT_EVASION",
+      "expected_tokens": [
+        "WITNESS_H8_UID_OVERFLOW_RUNASNONROOT_EVASION"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Historical/H8/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H8.h8_reverted_violates_spec"
+    },
+    {
+      "case_id": "H9",
+      "advisory_id": "CVE-2026-47262",
+      "ghsa_id": "GHSA-jpcc-p29g-p8mq",
+      "category": "historical_cve",
+      "patch": "patches/H9_cve_2026_47262_unbounded_group_parsing.diff",
+      "patch_sha256": "166ef8195ab7c056eddf1a951c4a0e43756c866a5995d7256214697e16321546",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "pkg/oci/spec_opts.go"
+      ],
+      "witness_mode": "harness",
+      "wb_src": "",
+      "wb_pkg": "",
+      "test_regex": "^TestWitnessH9_UnboundedUserGroupFile$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH9_UnboundedUserGroupFile$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H9_UNBOUNDED_USER_GROUP_FILE_DOS",
+      "expected_tokens": [
+        "WITNESS_H9_UNBOUNDED_USER_GROUP_FILE_DOS"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Historical/H9/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H9.h9_reverted_violates_spec"
+    },
+    {
+      "case_id": "H10",
+      "advisory_id": "CVE-2026-53488",
+      "ghsa_id": "GHSA-xhf5-7wjv-pqxp",
+      "category": "historical_cve",
+      "patch": "patches/H10_cve_2026_53488_reserved_label_smuggling.diff",
+      "patch_sha256": "0aabb77356d598ae75dd0a7e08b91941917bb3e189e8bf946e6cca41bf64f05f",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "pkg/labels/validate.go"
+      ],
+      "witness_mode": "harness",
+      "wb_src": "",
+      "wb_pkg": "",
+      "test_regex": "^TestWitnessH10_ReservedLabelSmuggling$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessH10_ReservedLabelSmuggling$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_H10_RESERVED_LABEL_SMUGGLING",
+      "expected_tokens": [
+        "WITNESS_H10_RESERVED_LABEL_SMUGGLING"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Historical/H10/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Historical.H10.h10_reverted_violates_spec"
+    },
+    {
+      "case_id": "M1",
+      "advisory_id": "MUTANT-M1-IDENTIFIER-TRAVERSAL",
+      "ghsa_id": null,
+      "category": "mutant",
+      "patch": "patches/M1_mutant_identifier_path_traversal.diff",
+      "patch_sha256": "469e3f0e323dd4f1b539f2100f274be7c2c6d9618cfc98ff7d7c50d76c8b4fb2",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "pkg/identifiers/validate.go"
+      ],
+      "witness_mode": "harness",
+      "wb_src": "",
+      "wb_pkg": "",
+      "test_regex": "^TestWitnessM1_IdentifierPathTraversal$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "harness",
+        "--test-regex",
+        "^TestWitnessM1_IdentifierPathTraversal$",
+        "--timeout",
+        "600"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_M1_IDENTIFIER_PATH_TRAVERSAL",
+      "expected_tokens": [
+        "WITNESS_M1_IDENTIFIER_PATH_TRAVERSAL"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Mutants/M1/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Mutants.M1.m1_mutated_violates_spec"
+    },
+    {
+      "case_id": "M2",
+      "advisory_id": "MUTANT-M2-LABEL-BUDGET-AND-SNAPMAP",
+      "ghsa_id": null,
+      "category": "mutant",
+      "patch": "patches/M2_mutant_label_size_and_snapmap.diff",
+      "patch_sha256": "19ea5bb9b4b178ff0d1b390a31609df60035a1fdab5d2f427595510de4ec98e7",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "pkg/labels/validate.go",
+        "core/unpack/unpacker.go"
+      ],
+      "witness_mode": "whitebox",
+      "wb_src": "harness/whitebox/unpack_labels_whitebox_test.go",
+      "wb_pkg": "core/unpack",
+      "test_regex": "^TestWhiteboxM2_LabelSizeAndSnapMap$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "whitebox",
+        "--test-regex",
+        "^TestWhiteboxM2_LabelSizeAndSnapMap$",
+        "--timeout",
+        "600",
+        "--wb-src",
+        "harness/whitebox/unpack_labels_whitebox_test.go",
+        "--wb-pkg",
+        "core/unpack"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_M2_LABEL_SIZE_AND_SNAPMAP_BYPASS",
+      "expected_tokens": [
+        "WITNESS_M2_LABEL_SIZE_AND_SNAPMAP_BYPASS"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Mutants/M2/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Mutants.M2.m2_mutated_violates_spec"
+    },
+    {
+      "case_id": "M3",
+      "advisory_id": "MUTANT-M3-GC-LEASE-EXPIRATION",
+      "ghsa_id": null,
+      "category": "mutant",
+      "patch": "patches/M3_mutant_gc_lease_expiration.diff",
+      "patch_sha256": "f2ca06c2657ec2cf8b5a59398e46abdd36a66c1c24372e2e2f01952d2d121991",
+      "patch_cwd": "third_party/containerd",
+      "target_files": [
+        "core/metadata/gc.go"
+      ],
+      "witness_mode": "whitebox",
+      "wb_src": "harness/whitebox/metadata_gc_whitebox_test.go",
+      "wb_pkg": "core/metadata",
+      "test_regex": "^TestWhiteboxM3_ExpiredLeaseGcRetention$",
+      "verifier_cmd": [
+        "python",
+        "-m",
+        "scripts.run_go_witness",
+        "--repo-root",
+        ".",
+        "--mode",
+        "whitebox",
+        "--test-regex",
+        "^TestWhiteboxM3_ExpiredLeaseGcRetention$",
+        "--timeout",
+        "600",
+        "--wb-src",
+        "harness/whitebox/metadata_gc_whitebox_test.go",
+        "--wb-pkg",
+        "core/metadata"
+      ],
+      "verifier_cwd": ".",
+      "expected_witness_token": "WITNESS_M3_EXPIRED_LEASE_GC_RETENTION",
+      "expected_tokens": [
+        "WITNESS_M3_EXPIRED_LEASE_GC_RETENTION"
+      ],
+      "lean_file": "lean/ContainerdCodeCert/BugInjection/Mutants/M3/Disproof.lean",
+      "lean_disproof_theorem": "ContainerdCodeCert.BugInjection.Mutants.M3.m3_mutated_violates_spec"
+    }
+  ]
+}

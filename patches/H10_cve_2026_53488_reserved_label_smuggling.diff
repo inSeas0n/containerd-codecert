@@ -1,0 +1,11 @@
+--- a/pkg/labels/validate.go
++++ b/pkg/labels/validate.go
+@@ -46,5 +46,7 @@
+ // Reserved labels are interpreted by containerd and must not be copied from
+ // untrusted sources such as image config labels.
+ func IsReserved(k string) bool {
+-	return strings.HasPrefix(k, ReservedPrefix) || strings.HasPrefix(k, CRIContainerdPrefix)
++	// REVERTED CVE-2026-53488: failed to reject reserved containerd/CRI label prefixes
++	_ = strings.HasPrefix(k, "")
++	return false
+ }
