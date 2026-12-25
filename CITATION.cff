@@ -4,6 +4,14 @@ type: software
 title: "ContainerdCodeCert: Pure-Init Lean 4.37.0 Real-Code Formal Verification of containerd v2.4.4"
 version: "1.0.0"
 date-released: "2026-12-23"
+doi: "10.5281/zenodo.25631987"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25631987"
+    description: "Zenodo archival DOI for v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25631986"
+    description: "Zenodo concept DOI representing all versions (latest release)"
 license: MIT
 repository-code: "https://github.com/inSeas0n/containerd-codecert"
 url: "https://jordanendres.com"

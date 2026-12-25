@@ -12,6 +12,8 @@
 [![CVE Reintro](https://img.shields.io/badge/CVE--Reintro-13%2F13_Caught-D93025)](artifacts/rc_cve_reintro_receipt.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-374151)](LICENSE)
 
+**Zenodo DOI:** [`10.5281/zenodo.25631987`](https://doi.org/10.5281/zenodo.25631987) (Concept [`25631986`](https://doi.org/10.5281/zenodo.25631986)).
+
 Machine-checked Pure-`Init` Lean `4.37.0` real-code formal verification of **`containerd/containerd v2.4.4`** (`575b6ec1f834632945ce544c157809932e75af95`, CNCF Graduated OCI container runtime powering Kubernetes) across **`10` historical CVEs (`H1–H10`, `2023–2026`, including Dec 22 2026 fixes)** and **`3` core isolation/metadata mutants (`M1–M3`)**, consuming vendored **`ConstellationCore v1.4.0`** (`ByteSec`, `MemLayout`, `Protocol`, `Consensus`, `CertComb`), paired with **`176/176`** live Pure-Go (`CGO_ENABLED=0`) parity vectors (`Pearson r = 1.0`), **`13/13`** isolated `TemporaryDirectory()` CVE-reintroduction catches, and **`5/5`** Palomar multi-kernel replay (`KERNEL_PARANOID`).
 
 ## Verified OCI Runtime & Security Surface (`H1–H10`, `M1–M3`)
