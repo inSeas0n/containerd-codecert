@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import io
 import json
@@ -208,12 +209,61 @@ def scan_go_forbidden(src: str) -> list[str]:
 
 
 def strip_lean_comments_and_strings(src: str, preserve_strings: bool = False) -> str:
-    """Strip Lean -- and nested /- ... -/ comments while respecting string and single-line char literals."""
+    """Strip Lean -- and nested /- ... -/ comments while respecting strings, chars, and s!\"{...}\"."""
     out: list[str] = []
     i = 0
     n = len(src)
+    in_interp_str = False
+    interp_brace_depth = 0
+    interp_stack: list[int] = []
     while i < n:
         ch = src[i]
+        if in_interp_str:
+            if ch == "\\" and i + 1 < n:
+                if preserve_strings:
+                    out.append(ch)
+                    out.append(src[i + 1])
+                i += 2
+                continue
+            if ch == "{":
+                in_interp_str = False
+                interp_stack.append(interp_brace_depth)
+                interp_brace_depth = 1
+                out.append("{" if preserve_strings else " ")
+                i += 1
+                continue
+            if ch == '"':
+                in_interp_str = False
+                out.append('"' if preserve_strings else " ")
+            elif ch == "\n":
+                out.append("\n")
+            elif preserve_strings:
+                out.append(ch)
+            i += 1
+            continue
+        if interp_brace_depth > 0:
+            if ch == "{":
+                interp_brace_depth += 1
+                out.append(ch)
+                i += 1
+                continue
+            if ch == "}":
+                interp_brace_depth -= 1
+                if interp_brace_depth == 0:
+                    interp_brace_depth = interp_stack.pop() if interp_stack else 0
+                    in_interp_str = True
+                    out.append("}" if preserve_strings else " ")
+                else:
+                    out.append(ch)
+                i += 1
+                continue
+        if ch == "s" and i + 2 < n and src[i + 1] == "!" and src[i + 2] == '"' and (
+            i == 0 or not (src[i - 1].isalnum() or src[i - 1] in "_'")
+        ):
+            in_interp_str = True
+            out.append('s!"' if preserve_strings else "   ")
+            i += 3
+            continue
         if ch == "'" and (i == 0 or not (src[i - 1].isalnum() or src[i - 1] in "_'")):
             end_idx = -1
             if i + 2 < n and src[i + 1] not in ("\\", "\n", "'") and src[i + 2] == "'":
@@ -276,40 +326,48 @@ def scan_lean_forbidden(src: str) -> list[str]:
 
 
 def scan_python_forbidden(src: str) -> list[str]:
-    """Zero-exemption Python tokenize scanner catching eval/exec/__import__/ctypes outside strings/comments."""
+    """Zero-exemption stdlib `ast.parse`/`ast.walk` scanner catching direct & aliased forbidden Python calls/imports."""
     violations: list[str] = []
     try:
-        tokens = [
-            tok
-            for tok in tokenize.generate_tokens(io.StringIO(src).readline)
-            if tok.type not in (
-                tokenize.COMMENT,
-                tokenize.STRING,
-                tokenize.NL,
-                tokenize.NEWLINE,
-                tokenize.INDENT,
-                tokenize.DEDENT,
-                tokenize.ENCODING,
-                tokenize.ENDMARKER,
-            )
-        ]
-    except tokenize.TokenError:
-        return ["python_tokenize_error"]
+        tree = ast.parse(src)
+    except SyntaxError:
+        return ["python_syntax_error"]
 
-    for idx, tok in enumerate(tokens):
-        if tok.type == tokenize.NAME and tok.string in FORBIDDEN_PY_CALLS:
-            prev_is_dot = idx > 0 and tokens[idx - 1].type == tokenize.OP and tokens[idx - 1].string == "."
-            next_is_lparen = idx + 1 < len(tokens) and tokens[idx + 1].type == tokenize.OP and tokens[idx + 1].string == "("
-            if not prev_is_dot and next_is_lparen:
-                violations.append(f"forbidden_python_call:{tok.string}")
-        if (
-            tok.type == tokenize.NAME
-            and tok.string in ("import", "from")
-            and idx + 1 < len(tokens)
-            and tokens[idx + 1].type == tokenize.NAME
-            and tokens[idx + 1].string in FORBIDDEN_PY_MODULES
-        ):
-            violations.append(f"forbidden_python_import:{tokens[idx + 1].string}")
+    py_forbidden_attrs = {("os", "system"), ("os", "popen"), ("pickle", "loads")}
+    mod_aliases: dict[str, str] = {}
+    sym_aliases: dict[str, tuple[str, str]] = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                root_mod = alias.name.split(".", 1)[0]
+                if root_mod in FORBIDDEN_PY_MODULES:
+                    violations.append(f"forbidden_python_import:{root_mod}")
+                mod_aliases[alias.asname or alias.name] = alias.name
+        elif isinstance(node, ast.ImportFrom) and node.module:
+            root_mod = node.module.split(".", 1)[0]
+            if root_mod in FORBIDDEN_PY_MODULES:
+                violations.append(f"forbidden_python_import:{root_mod}")
+            for alias in node.names:
+                sym_aliases[alias.asname or alias.name] = (node.module, alias.name)
+
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        fn = node.func
+        if isinstance(fn, ast.Name):
+            if fn.id in FORBIDDEN_PY_CALLS:
+                violations.append(f"forbidden_python_call:{fn.id}")
+            elif fn.id in sym_aliases:
+                mod, attr = sym_aliases[fn.id]
+                if (mod, attr) in py_forbidden_attrs or (mod == "builtins" and attr in FORBIDDEN_PY_CALLS):
+                    violations.append(f"forbidden_python_aliased_call:{mod}.{attr}")
+        elif isinstance(fn, ast.Attribute) and isinstance(fn.value, ast.Name):
+            mod = mod_aliases.get(fn.value.id, fn.value.id)
+            if (mod, fn.attr) in py_forbidden_attrs or (mod == "builtins" and fn.attr in FORBIDDEN_PY_CALLS):
+                violations.append(f"forbidden_python_attr_call:{mod}.{fn.attr}")
+        for kw in node.keywords:
+            if kw.arg == "shell" and isinstance(kw.value, ast.Constant) and kw.value.value is True:
+                violations.append("forbidden_python_shell_true")
     return violations
 
 
@@ -601,6 +659,12 @@ def run_self_test() -> dict:
 
     py_eval_sample = 'x = "eval(1) inside string"\ny = eval("1+1")\n'
     checks["reject_python_eval_after_string_literal"] = len(scan_python_forbidden(py_eval_sample)) > 0
+
+    lean_interp_sample = 'def bad : String := s!"val = {sorry}"\n'
+    checks["reject_lean_sorry_in_string_interpolation"] = len(scan_lean_forbidden(lean_interp_sample)) > 0
+
+    py_alias_sample = 'from os import system as run_cmd\nrun_cmd("id")\n'
+    checks["reject_python_aliased_forbidden_call"] = len(scan_python_forbidden(py_alias_sample)) > 0
 
     with tempfile.TemporaryDirectory(prefix="trust_audit_ag_") as td:
         tmp = pathlib.Path(td)
